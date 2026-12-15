@@ -1,12 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "./ProductList.css";
 import CartItem from "./CartItem";
 import { addItem } from "./CartSlice";
+import { useDispatch, useSelector } from "react-redux";
 
 function ProductList({ onHomeClick }) {
   const [showCart, setShowCart] = useState(false);
-  const [addedToCart, setAddedToCart] = useState({});
-  const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+
+  const dispatch = useDispatch();
+
+  const cartItems = useSelector((state) => state.cart.items);
+
+  // Calculate total number of items in cart
+  const totalCartItems = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0,
+  );
 
   const plantsArray = [
     {
@@ -16,144 +25,143 @@ function ProductList({ onHomeClick }) {
           name: "Snake Plant",
           image:
             "https://cdn.pixabay.com/photo/2021/01/22/06/04/snake-plant-5939187_1280.jpg",
-          description: "Produces oxygen at night, improving air quality.",
+          description: "A hardy indoor plant with upright green leaves.",
           cost: "$15",
         },
         {
           name: "Spider Plant",
           image:
             "https://cdn.pixabay.com/photo/2018/07/11/06/47/chlorophytum-3530413_1280.jpg",
-          description: "Filters formaldehyde and xylene from the air.",
+          description: "An easy-to-grow plant with beautiful arching leaves.",
           cost: "$12",
         },
         {
           name: "Peace Lily",
           image:
             "https://cdn.pixabay.com/photo/2019/06/12/14/14/peace-lilies-4269365_1280.jpg",
-          description: "Removes mold spores and purifies the air.",
+          description: "An elegant indoor plant with white flowers.",
           cost: "$18",
         },
         {
           name: "Boston Fern",
           image:
             "https://cdn.pixabay.com/photo/2020/04/30/19/52/boston-fern-5114414_1280.jpg",
-          description: "Adds humidity to the air and removes toxins.",
+          description: "A decorative fern with lush green foliage.",
           cost: "$20",
         },
         {
           name: "Rubber Plant",
           image:
             "https://cdn.pixabay.com/photo/2020/02/15/11/49/flower-4850729_1280.jpg",
-          description: "Easy to care for and effective at removing toxins.",
+          description: "Features large, glossy green leaves.",
           cost: "$17",
         },
         {
           name: "Aloe Vera",
           image:
             "https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg",
-          description: "Purifies the air and has healing properties for skin.",
+          description: "A beautiful succulent that requires little watering.",
           cost: "$14",
         },
       ],
     },
+
     {
       category: "Aromatic Fragrant Plants",
       plants: [
         {
           name: "Lavender",
           image:
-            "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-          description: "Calming scent, used in aromatherapy.",
+            "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop",
+          description: "Known for its relaxing fragrance and purple flowers.",
           cost: "$20",
         },
         {
           name: "Jasmine",
           image:
-            "https://images.unsplash.com/photo-1592729645009-b96d1e63d14b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-          description: "Sweet fragrance, promotes relaxation.",
+            "https://images.unsplash.com/photo-1592729645009-b96d1e63d14b?q=80&w=1170&auto=format&fit=crop",
+          description: "Produces beautiful and fragrant white flowers.",
           cost: "$18",
         },
         {
           name: "Rosemary",
           image:
             "https://cdn.pixabay.com/photo/2019/10/11/07/12/rosemary-4541241_1280.jpg",
-          description: "Invigorating scent, often used in cooking.",
+          description: "An aromatic herb commonly used in cooking.",
           cost: "$15",
         },
         {
           name: "Mint",
           image:
             "https://cdn.pixabay.com/photo/2016/01/07/18/16/mint-1126282_1280.jpg",
-          description: "Refreshing aroma, used in teas and cooking.",
+          description: "A refreshing herb with a pleasant fragrance.",
           cost: "$12",
         },
         {
           name: "Lemon Balm",
           image:
             "https://cdn.pixabay.com/photo/2019/09/16/07/41/balm-4480134_1280.jpg",
-          description: "Citrusy scent, relieves stress and promotes sleep.",
+          description: "Features a refreshing lemon-like fragrance.",
           cost: "$14",
         },
         {
           name: "Hyacinth",
           image:
             "https://cdn.pixabay.com/photo/2019/04/07/20/20/hyacinth-4110726_1280.jpg",
-          description:
-            "Hyacinth is a beautiful flowering plant known for its fragrant.",
+          description: "Produces colorful and fragrant flowers.",
           cost: "$22",
         },
       ],
     },
+
     {
       category: "Insect Repellent Plants",
       plants: [
         {
-          name: "oregano",
+          name: "Oregano",
           image:
             "https://cdn.pixabay.com/photo/2015/05/30/21/20/oregano-790702_1280.jpg",
-          description:
-            "The oregano plants contains compounds that can deter certain insects.",
+          description: "An aromatic herb with flavorful green leaves.",
           cost: "$10",
         },
         {
           name: "Marigold",
           image:
             "https://cdn.pixabay.com/photo/2022/02/22/05/45/marigold-7028063_1280.jpg",
-          description:
-            "Natural insect repellent, also adds color to the garden.",
+          description: "Adds bright orange and yellow colors to your garden.",
           cost: "$8",
         },
         {
           name: "Geraniums",
           image:
             "https://cdn.pixabay.com/photo/2012/04/26/21/51/flowerpot-43270_1280.jpg",
-          description:
-            "Known for their insect-repelling properties while adding a pleasant scent.",
+          description: "Beautiful flowering plants with scented varieties.",
           cost: "$20",
         },
         {
           name: "Basil",
           image:
             "https://cdn.pixabay.com/photo/2016/07/24/20/48/tulsi-1539181_1280.jpg",
-          description: "Repels flies and mosquitoes, also used in cooking.",
+          description: "A fragrant herb suitable for kitchen gardens.",
           cost: "$9",
         },
         {
           name: "Lavender",
           image:
-            "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-          description: "Calming scent, used in aromatherapy.",
+            "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop",
+          description: "A fragrant plant with attractive purple flowers.",
           cost: "$20",
         },
         {
           name: "Catnip",
           image:
             "https://cdn.pixabay.com/photo/2015/07/02/21/55/cat-829681_1280.jpg",
-          description: "Repels mosquitoes and attracts cats.",
+          description: "An aromatic member of the mint family.",
           cost: "$13",
         },
       ],
     },
+
     {
       category: "Medicinal Plants",
       plants: [
@@ -161,83 +169,83 @@ function ProductList({ onHomeClick }) {
           name: "Aloe Vera",
           image:
             "https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg",
-          description: "Soothing gel used for skin ailments.",
+          description: "A succulent known for its gel-filled leaves.",
           cost: "$14",
         },
         {
           name: "Echinacea",
           image:
             "https://cdn.pixabay.com/photo/2014/12/05/03/53/echinacea-557477_1280.jpg",
-          description: "Boosts immune system, helps fight colds.",
+          description: "A flowering plant with attractive purple petals.",
           cost: "$16",
         },
         {
           name: "Peppermint",
           image:
             "https://cdn.pixabay.com/photo/2017/07/12/12/23/peppermint-2496773_1280.jpg",
-          description: "Relieves digestive issues and headaches.",
+          description: "A refreshing herb commonly used in herbal teas.",
           cost: "$13",
         },
         {
           name: "Lemon Balm",
           image:
             "https://cdn.pixabay.com/photo/2019/09/16/07/41/balm-4480134_1280.jpg",
-          description: "Calms nerves and promotes relaxation.",
+          description: "An aromatic herb with lemon-scented leaves.",
           cost: "$14",
         },
         {
           name: "Chamomile",
           image:
             "https://cdn.pixabay.com/photo/2016/08/19/19/48/flowers-1606041_1280.jpg",
-          description: "Soothes anxiety and promotes sleep.",
+          description: "Produces small flowers commonly used in herbal tea.",
           cost: "$15",
         },
         {
           name: "Calendula",
           image:
             "https://cdn.pixabay.com/photo/2019/07/15/18/28/flowers-4340127_1280.jpg",
-          description: "Heals wounds and soothes skin irritations.",
+          description: "A flowering plant with vibrant orange petals.",
           cost: "$12",
         },
       ],
     },
+
     {
       category: "Low Maintenance Plants",
       plants: [
         {
           name: "ZZ Plant",
           image:
-            "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-          description: "Thrives in low light and requires minimal watering.",
+            "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?q=80&w=464&auto=format&fit=crop",
+          description: "Requires little watering and tolerates low light.",
           cost: "$25",
         },
         {
           name: "Pothos",
           image:
             "https://cdn.pixabay.com/photo/2018/11/15/10/32/plants-3816945_1280.jpg",
-          description: "Tolerates neglect and can grow in various conditions.",
+          description: "An easy-to-grow trailing indoor plant.",
           cost: "$10",
         },
         {
           name: "Snake Plant",
           image:
             "https://cdn.pixabay.com/photo/2021/01/22/06/04/snake-plant-5939187_1280.jpg",
-          description:
-            "Needs infrequent watering and is resilient to most pests.",
+          description: "A durable indoor plant requiring minimal attention.",
           cost: "$15",
         },
         {
           name: "Cast Iron Plant",
           image:
             "https://cdn.pixabay.com/photo/2017/02/16/18/04/cast-iron-plant-2072008_1280.jpg",
-          description: "Hardy plant that tolerates low light and neglect.",
+          description: "A resilient plant suitable for shaded indoor spaces.",
           cost: "$20",
         },
         {
           name: "Succulents",
           image:
             "https://cdn.pixabay.com/photo/2016/11/21/16/05/cacti-1846147_1280.jpg",
-          description: "Drought-tolerant plants with unique shapes and colors.",
+          description: "Store water in their leaves and need little watering.",
           cost: "$18",
         },
         {
@@ -251,161 +259,249 @@ function ProductList({ onHomeClick }) {
     },
   ];
 
+  // Navbar styling
   const styleObj = {
     backgroundColor: "#4CAF50",
-    color: "#fff!important",
+    color: "#fff",
     padding: "15px",
     display: "flex",
     justifyContent: "space-between",
-    alignIems: "center",
-    fontSize: "20px",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "15px",
   };
+
   const styleObjUl = {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    width: "1100px",
-  };
-  const styleA = {
-    color: "white",
-    fontSize: "30px",
-    textDecoration: "none",
+    gap: "35px",
   };
 
+  const styleA = {
+    color: "white",
+    fontSize: "24px",
+    textDecoration: "none",
+    cursor: "pointer",
+  };
+
+  // Navigate to Home
   const handleHomeClick = (e) => {
     e.preventDefault();
+    setShowCart(false);
     onHomeClick();
   };
 
+  // Navigate to Cart
   const handleCartClick = (e) => {
     e.preventDefault();
-    setShowCart(true); // Set showCart to true when cart icon is clicked
-  };
-  const handlePlantsClick = (e) => {
-    e.preventDefault();
-    setShowPlants(true); // Set showAboutUs to true when "About Us" link is clicked
-    setShowCart(false); // Hide the cart when navigating to About Us
+    setShowCart(true);
   };
 
-  const handleContinueShopping = (e) => {
+  // Navigate to Plants
+  const handlePlantsClick = (e) => {
     e.preventDefault();
     setShowCart(false);
   };
-  const handleAddToCart = (product) => {
-    dispatch(addItem(product)); // Dispatch the action to add the product to the cart (Redux action)
 
-    setAddedToCart((prevState) => ({
-      // Update the local state to reflect that the product has been added
-      ...prevState, // Spread the previous state to retain existing entries
-      [product.name]: true, // Set the current product's name as a key with value 'true' to mark it as added
-    }));
+  // Continue Shopping
+  const handleContinueShopping = () => {
+    setShowCart(false);
+  };
+
+  // Add product to Redux cart
+  const handleAddToCart = (plant) => {
+    dispatch(addItem(plant));
   };
 
   return (
     <div>
-      <div className="navbar" style={styleObj}>
+      {/* Common Navbar for Product Listing and Cart */}
+
+      <nav className="navbar" style={styleObj}>
         <div className="tag">
           <div className="luxury">
             <img
               src="https://cdn.pixabay.com/photo/2020/08/05/13/12/eco-5465432_1280.png"
-              alt=""
+              alt="Paradise Nursery Logo"
+              width="65"
+              height="65"
             />
-            <a href="/" onClick={(e) => handleHomeClick(e)}>
+
+            <a
+              href="/"
+              onClick={handleHomeClick}
+              style={{ textDecoration: "none" }}
+            >
               <div>
                 <h3 style={{ color: "white" }}>Paradise Nursery</h3>
+
                 <i style={{ color: "white" }}>Where Green Meets Serenity</i>
               </div>
             </a>
           </div>
         </div>
+
         <div style={styleObjUl}>
-          <div>
-            {" "}
-            <a href="#" onClick={(e) => handlePlantsClick(e)} style={styleA}>
-              Plants
-            </a>
-          </div>
-          <div>
-            {" "}
-            <a href="#" onClick={(e) => handleCartClick(e)} style={styleA}>
-              <h1 className="cart">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 256 256"
-                  id="IconChangeColor"
-                  height="68"
-                  width="68"
-                >
-                  <rect width="156" height="156" fill="none"></rect>
-                  <circle cx="80" cy="216" r="12"></circle>
-                  <circle cx="184" cy="216" r="12"></circle>
-                  <path
-                    d="M42.3,72H221.7l-26.4,92.4A15.9,15.9,0,0,1,179.9,176H84.1a15.9,15.9,0,0,1-15.4-11.6L32.5,37.8A8,8,0,0,0,24.8,32H8"
-                    fill="none"
-                    stroke="#faf9f9"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    id="mainIconPathAttribute"
-                  ></path>
-                </svg>
-              </h1>
-            </a>
-          </div>
+          {/* Home Link */}
+
+          <a href="/" onClick={handleHomeClick} style={styleA}>
+            Home
+          </a>
+
+          {/* Plants Link */}
+
+          <a href="#plants" onClick={handlePlantsClick} style={styleA}>
+            Plants
+          </a>
+
+          {/* Cart Link with Dynamic Item Count */}
+
+          <a
+            href="#cart"
+            onClick={handleCartClick}
+            style={{
+              ...styleA,
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            Cart
+            <div
+              className="cart"
+              style={{
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+              }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 256 256"
+                height="55"
+                width="55"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="80" cy="216" r="12" fill="white" />
+
+                <circle cx="184" cy="216" r="12" fill="white" />
+
+                <path
+                  d="M42.3,72H221.7L195.3,164.4A16,16,0,0,1,180,176H84.1A16,16,0,0,1,68.7,164.7L32.5,37.8A8,8,0,0,0,24.8,32H8"
+                  fill="none"
+                  stroke="white"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="12"
+                />
+              </svg>
+
+              {/* Dynamic Cart Count */}
+
+              <span
+                className="cart-count"
+                aria-live="polite"
+                style={{
+                  position: "absolute",
+                  top: "-5px",
+                  right: "-5px",
+                  backgroundColor: "red",
+                  color: "white",
+                  borderRadius: "50%",
+                  minWidth: "24px",
+                  height: "24px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                }}
+              >
+                {totalCartItems}
+              </span>
+            </div>
+          </a>
         </div>
-      </div>
+      </nav>
+
+      {/* Product Listing and Cart Page */}
+
       {!showCart ? (
         <div className="product-grid">
-          {plantsArray.map(
-            (
-              category,
-              index, // Loop through each category in plantsArray
-            ) => (
-              <div key={index}>
-                {" "}
-                {/* Unique key for each category div */}
-                <h1>
-                  <div>{category.category}</div>{" "}
-                  {/* Display the category name */}
-                </h1>
-                <div className="product-list">
-                  {" "}
-                  {/* Container for the list of plant cards */}
-                  {category.plants.map(
-                    (
-                      plant,
-                      plantIndex, // Loop through each plant in the current category
-                    ) => (
-                      <div className="product-card" key={plantIndex}>
-                        {" "}
-                        {/* Unique key for each plant card */}
-                        <img
-                          className="product-image"
-                          src={plant.image} // Display the plant image
-                          alt={plant.name} // Alt text for accessibility
-                        />
-                        <div className="product-title">{plant.name}</div>{" "}
-                        {/* Display plant name */}
-                        {/* Display other plant details like description and cost */}
-                        <div className="product-description">
-                          {plant.description}
-                        </div>{" "}
-                        {/* Display plant description */}
-                        <div className="product-cost">${plant.cost}</div>{" "}
-                        {/* Display plant cost */}
-                        <button
-                          className="product-button"
-                          onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
-                        >
-                          Add to Cart
-                        </button>
+          {plantsArray.map((category) => (
+            <div key={category.category}>
+              {/* Category Heading */}
+
+              <h1
+                style={{
+                  textAlign: "center",
+                  color: "#333",
+                  marginTop: "30px",
+                  marginBottom: "30px",
+                }}
+              >
+                {category.category}
+              </h1>
+
+              <div className="product-list">
+                {category.plants.map((plant) => {
+                  // Check whether product already exists in cart
+                  const isAdded = cartItems.some(
+                    (item) => item.name === plant.name,
+                  );
+
+                  return (
+                    <div className="product-card" key={plant.name}>
+                      {/* Plant Image */}
+
+                      <img
+                        className="product-image"
+                        src={plant.image}
+                        alt={plant.name}
+                        loading="lazy"
+                      />
+
+                      {/* Plant Name */}
+
+                      <div className="product-title">{plant.name}</div>
+
+                      {/* Plant Description */}
+
+                      <div className="product-description">
+                        {plant.description}
                       </div>
-                    ),
-                  )}
-                </div>
+
+                      {/* Plant Price */}
+
+                      <div className="product-cost">{plant.cost}</div>
+
+                      {/* Add to Cart Button */}
+
+                      <button
+                        type="button"
+                        className="product-button"
+                        onClick={() => handleAddToCart(plant)}
+                        disabled={isAdded}
+                        style={
+                          isAdded
+                            ? {
+                                backgroundColor: "#999",
+                                cursor: "not-allowed",
+                                opacity: 0.7,
+                              }
+                            : {}
+                        }
+                      >
+                        {isAdded ? "Added to Cart" : "Add to Cart"}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
-            ),
-          )}
+            </div>
+          ))}
         </div>
       ) : (
         <CartItem onContinueShopping={handleContinueShopping} />
